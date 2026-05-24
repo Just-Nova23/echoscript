@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EchoScript</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="" class="brand-logo">
+          <div>
+            <h1>EchoScript</h1>
+            <p>Powered by OpenAI | Created by NovaX AI</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <form class="converter-panel" id="transcribeForm">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="audioFile" name="audio" accept=".mp3,.mp4,.mpeg,.mpga,.m4a,.wav,.webm,audio/*">
+            <span class="drop-icon" aria-hidden="true"></span>
+            <span class="drop-title" id="fileName">Choose audio</span>
+            <span class="drop-meta" id="fileMeta">mp3, mp4, mpeg, mpga, m4a, wav, webm</span>
+          </label>
+
+          <div class="field">
+            <label for="modelSelect">Model</label>
+            <select id="modelSelect" name="model"></select>
+            <p id="modelDescription" class="field-note"></p>
+          </div>
+
+          <div class="field">
+            <label for="promptInput">Context</label>
+            <textarea id="promptInput" name="prompt" rows="3" placeholder="Names, acronyms, language, or important terms"></textarea>
+          </div>
+
+          <div class="split-panel" id="splitPanel" hidden>
+            <div>
+              <strong>File over 25 MB</strong>
+              <p id="splitText"></p>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="allowSplit">
+              <span>I approve smart chunking</span>
+            </label>
+          </div>
+
+          <button class="primary-action" id="transcribeButton" type="submit">
+            <span>Transcribe</span>
+          </button>
+
+          <div class="status" id="status" role="status"></div>
+        </form>
+
+        <section class="result-panel">
+          <div class="result-head">
+            <div>
+              <h2>Transcript</h2>
+            </div>
+            <div class="tool-row">
+              <button type="button" id="copyButton" class="icon-button" title="Copy" disabled>Copy</button>
+              <div class="compact-control">
+                <select id="exportFormat" class="compact-select" aria-label="Download format" disabled>
+                  <option value="txt">TXT</option>
+                  <option value="docx">DOCX</option>
+                  <option value="pdf">PDF</option>
+                </select>
+                <button type="button" id="downloadButton" class="icon-button" title="Download" disabled>Download</button>
+              </div>
+              <select id="reasoningSelect" class="compact-select reasoning-select" aria-label="Review reasoning level" disabled>
+                <option value="low">Low reasoning</option>
+                <option value="medium">Medium reasoning</option>
+                <option value="high" selected>High reasoning</option>
+                <option value="xhigh">XHigh reasoning</option>
+              </select>
+              <button type="button" id="reviewButton" class="review-button" disabled>Review</button>
+            </div>
+          </div>
+
+          <div id="editor" class="editor" contenteditable="true" spellcheck="true" aria-label="Transcript text"></div>
+          <div class="loading-overlay" id="loadingOverlay" hidden>
+            <div class="loader-card">
+              <div class="loader-wave" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <strong id="loadingTitle">Preparing audio</strong>
+              <p id="loadingDetail">Checking the file and selected model.</p>
+              <ol class="loader-steps" id="loaderSteps">
+                <li data-step="prepare">Prepare file</li>
+                <li data-step="split">Split clips</li>
+                <li data-step="transcribe">Transcribe</li>
+                <li data-step="merge">Merge text</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="correction-list" id="correctionList" hidden></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
